@@ -18,8 +18,12 @@ csv_path = os.path.join(BASE_DIR, "European_Bank_Project_1.csv")
 
 st.write("CSV path:", csv_path)
 
-df = pd.read_csv(csv_path)
-
+try:
+    df = pd.read_csv(csv_path, engine="python")
+    st.success("CSV loaded successfully!")
+    st.write(df.head())
+except Exception as e:
+    st.error(str(e))
 # ---------------- CREATE AGE GROUP ---------------- #
 
 df["Age Group"] = pd.cut(
