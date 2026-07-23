@@ -11,19 +11,11 @@ st.set_page_config(
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-st.write("Current folder:", BASE_DIR)
-st.write("Files available:", os.listdir(BASE_DIR))
+
 
 csv_path = os.path.join(BASE_DIR, "European_Bank_Project_1.csv")
 
-st.write("CSV path:", csv_path)
-
-try:
-    df = pd.read_csv(csv_path, engine="python")
-    st.success("CSV loaded successfully!")
-    st.write(df.head())
-except Exception as e:
-    st.error(str(e))
+df = pd.read_csv(csv_path)
 # ---------------- CREATE AGE GROUP ---------------- #
 
 df["Age Group"] = pd.cut(
