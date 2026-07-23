@@ -1,10 +1,7 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 import os
-
-# ---------------- PAGE CONFIG ---------------- #
 
 st.set_page_config(
     page_title="European Bank Customer Churn Dashboard",
@@ -12,10 +9,14 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------------- LOAD DATA ---------------- #
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-csv_path = os.path.join(BASE_DIR, "European_Bank_Project 1.csv")
+
+st.write("Current folder:", BASE_DIR)
+st.write("Files available:", os.listdir(BASE_DIR))
+
+csv_path = os.path.join(BASE_DIR, "European_Bank_Project_1.csv")
+
+st.write("CSV path:", csv_path)
 
 df = pd.read_csv(csv_path)
 
